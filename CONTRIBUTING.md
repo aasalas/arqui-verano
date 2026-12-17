@@ -52,7 +52,7 @@ Si `git push origin develop` falla por «non-fast-forward», alguien publicó mi
 ## Antes de integrar
 
 - El árbol está limpio (`git status`) y la rama no trae commits ajenos inesperados (`git log develop..mi-rama`).
-- Los diagramas siguen coherentes con las tablas: si cambiaste un tamaño o el tipo de una señal, actualiza **a la vez** el `.mmd`, el PNG exportado y la tabla del documento.
+- Los diagramas siguen coherentes con las tablas: si cambiaste un tamaño o el tipo de una señal, actualiza **a la vez** `herramientas/diagramas/bloques.py`, los SVG/PNG regenerados y la tabla del documento.
 - Los enlaces entre documentos funcionan y las imágenes se ven al abrir el README en GitHub.
 - Si más adelante se agrega código (`rtl/`, `tb/`), tiene que compilar antes de integrarse.
 

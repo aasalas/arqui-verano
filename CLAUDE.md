@@ -17,7 +17,7 @@ Por ahora el repo es **solo documentación**: no hay RTL ni testbenches, y no se
 
 ## Convenciones de documentación de diagramas
 
-- Los diagramas se escriben en **Mermaid** (`docs/jerarquia_memoria/diagramas/*.mmd`) y se exportan a PNG para el README.
+- Los diagramas los genera `herramientas/diagramas/bloques.py` (SVG con coordenadas explícitas, PNG vía Edge/Chrome). **No usar Mermaid ni layouts automáticos:** el grupo pidió líneas rectas a 90° y datapath de izquierda a derecha.
 - **Nivel 1** = bloques del sistema; **nivel 2** = el interior de cada bloque del nivel 1.
 - Cada flecha se etiqueta con la señal y su tipo: `nombre: tipo_t`. Los tipos se definen **una sola vez** en la tabla de señales tipadas del documento; no se inventan anchos sueltos en los diagramas.
 - Convención de nombres para cuando llegue el RTL: tipos `*_t`, enums `*_e`, constantes `MAYUSCULAS`, señales `snake_case`, handshake `*_valid` / `*_ready`, un módulo por archivo, `clk` y `rst_n` (reset activo en bajo).
