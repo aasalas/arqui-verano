@@ -1,0 +1,15 @@
+# Simulación y compilación
+build/
+obj_dir/
+*.vvp
+*.vcd
+*.fst
+*.log
+# Python
+__pycache__/
+*.pyc
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
