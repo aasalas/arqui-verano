@@ -46,14 +46,15 @@ Si `git push origin develop` falla por «non-fast-forward», alguien publicó mi
 `tipo(alcance): descripción corta` — imperativo, minúscula, sin punto final, hasta 72 caracteres.
 
 - Tipos: `feat`, `fix`, `refactor`, `chore`, `docs`, `test`.
-- Ejemplos: `feat(rtl): agregar paquete de tipos de la jerarquía`, `docs(memoria): dibujar diagrama de nivel 2 de la caché`.
+- Ejemplos: `docs(memoria): dibujar diagrama de nivel 2 de la caché`, `chore(herramientas): agregar script de transcripción`.
 - El cuerpo es opcional y explica el porqué.
 
 ## Antes de integrar
 
 - El árbol está limpio (`git status`) y la rama no trae commits ajenos inesperados (`git log develop..mi-rama`).
-- El RTL compila (`iverilog -g2012`) y los testbenches pasan. No se integra código que no compile.
-- Si cambiaste una cifra de la jerarquía de memoria, actualiza **a la vez** `rtl/pkg/mem_hier_pkg.sv`, `herramientas/calc_geometria.py` y la tabla de `docs/jerarquia_memoria/`. El testbench falla si no coinciden.
+- Los diagramas siguen coherentes con las tablas: si cambiaste un tamaño o el tipo de una señal, actualiza **a la vez** el `.mmd`, el PNG exportado y la tabla del documento.
+- Los enlaces entre documentos funcionan y las imágenes se ven al abrir el README en GitHub.
+- Si más adelante se agrega código (`rtl/`, `tb/`), tiene que compilar antes de integrarse.
 
 ## Qué no se hace
 

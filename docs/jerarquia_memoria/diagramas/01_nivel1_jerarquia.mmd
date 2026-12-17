@@ -1,0 +1,38 @@
+%% Nivel 1: jerarquía de memoria completa. Cada flecha lleva "señal: tipo" (los tipos están en la tabla del README).
+flowchart TB
+  classDef cpu fill:#e7f0ff,stroke:#2f5fd0,color:#10285e,stroke-width:1.5px
+  classDef adp fill:#fff4cf,stroke:#d98a00,color:#5a3a00,stroke-width:1.5px
+  classDef cache fill:#dcf7e0,stroke:#2f9e44,color:#0e3d1a,stroke-width:1.5px
+  classDef arb fill:#f5ddfb,stroke:#a23bbd,color:#4b0f5f,stroke-width:1.5px
+  classDef mem fill:#ffe4e4,stroke:#d03a3a,color:#5e0c0c,stroke-width:1.5px
+
+  subgraph CPU["Núcleo superescalar (por diseñar en el curso)"]
+    direction LR
+    FETCH["Fetch<br/>puerto de instrucciones"]:::cpu
+    LSU["LSU<br/>puerto de datos"]:::cpu
+  end
+
+  AI["cpu_word_adapter<br/>instrucciones"]:::adp
+  AD["cpu_word_adapter<br/>datos"]:::adp
+
+  L1I["L1I · cache_dm<br/>32 KiB · 512 líneas<br/>solo lectura"]:::cache
+  L1D["L1D · cache_dm<br/>32 KiB · 512 líneas<br/>write-back"]:::cache
+
+  ARB["arb2<br/>L1I y L1D hacia L2"]:::arb
+
+  L2["L2 · cache_dm<br/>256 KiB · 4096 líneas<br/>unificada · write-back"]:::cache
+  L3["L3 · cache_dm<br/>2 MiB · 32768 líneas<br/>unificada · write-back"]:::cache
+  RAM["main_mem<br/>RAM modelada: 16 MiB<br/>espacio direccionable: 4 GiB"]:::mem
+
+  FETCH -- "imem_req: cpu_req_t ↓<br/>imem_rsp: cpu_rsp_t ↑" --> AI
+  LSU -- "dmem_req: cpu_req_t ↓<br/>dmem_rsp: cpu_rsp_t ↑" --> AD
+
+  AI -- "l1i_up_req: line_req_t ↓<br/>l1i_up_rsp: line_rsp_t ↑" --> L1I
+  AD -- "l1d_up_req: line_req_t ↓<br/>l1d_up_rsp: line_rsp_t ↑" --> L1D
+
+  L1I -- "l1i_dn_req: line_req_t ↓<br/>l1i_dn_rsp: line_rsp_t ↑" --> ARB
+  L1D -- "l1d_dn_req: line_req_t ↓<br/>l1d_dn_rsp: line_rsp_t ↑" --> ARB
+
+  ARB -- "l2_up_req: line_req_t ↓<br/>l2_up_rsp: line_rsp_t ↑" --> L2
+  L2 -- "l3_up_req: line_req_t ↓<br/>l3_up_rsp: line_rsp_t ↑" --> L3
+  L3 -- "mem_req: line_req_t ↓<br/>mem_rsp: line_rsp_t ↑" --> RAM

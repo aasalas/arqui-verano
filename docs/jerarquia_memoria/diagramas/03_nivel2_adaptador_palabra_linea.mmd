@@ -1,0 +1,29 @@
+%% Nivel 2: interior de cpu_word_adapter. Convierte el acceso por palabra del CPU en una petición por línea
+%% (y al revés), para que L1I y L1D usen exactamente el mismo cache_dm que L2 y L3.
+flowchart TB
+  classDef port fill:#e7f0ff,stroke:#2f5fd0,color:#10285e,stroke-width:1.5px
+  classDef comb fill:#fff4cf,stroke:#d98a00,color:#5a3a00,stroke-width:1.5px
+  classDef reg fill:#dcf7e0,stroke:#2f9e44,color:#0e3d1a,stroke-width:1.5px
+
+  CREQ["cpu_req: cpu_req_t<br/>+ cpu_req_valid / cpu_req_ready"]:::port
+  CRSP["cpu_rsp: cpu_rsp_t<br/>+ cpu_rsp_valid / cpu_rsp_ready"]:::port
+  LREQ["line_req: line_req_t<br/>+ line_req_valid / line_req_ready"]:::port
+  LRSP["line_rsp: line_rsp_t<br/>+ line_rsp_valid / line_rsp_ready"]:::port
+
+  subgraph AD["cpu_word_adapter  ·  entradas clk, rst_n"]
+    SLOT["slot_calc<br/>word_sel: word_sel_t = addr[5:2]<br/>laddr: addr_t = línea alineada"]:::comb
+    PLACE["wdata_place<br/>coloca word_t en la ranura word_sel<br/>wstrb: strb_t → wmask: lmask_t"]:::comb
+    SLOTQ["slot_q<br/>registro: word_sel_t<br/>guarda la ranura hasta la respuesta"]:::reg
+    PICK["word_pick<br/>elige de line_t la palabra word_sel_q"]:::comb
+  end
+
+  CREQ -- "addr: addr_t" --> SLOT
+  CREQ -- "op: mem_op_e<br/>wdata: word_t, wstrb: strb_t" --> PLACE
+  SLOT -- "word_sel: word_sel_t" --> PLACE
+  SLOT -- "word_sel: word_sel_t" --> SLOTQ
+  SLOT -- "laddr: addr_t" --> LREQ
+  PLACE -- "wdata: line_t, wmask: lmask_t" --> LREQ
+
+  LRSP -- "rdata: line_t, err: logic" --> PICK
+  SLOTQ -- "word_sel_q: word_sel_t" --> PICK
+  PICK -- "rdata: word_t, err: logic" --> CRSP
